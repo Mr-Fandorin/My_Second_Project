@@ -1,4 +1,7 @@
+import re
+
 def get_names (file_name):
+    """Очистка списка имен от лишних символов"""
     names = []
     with open('data/' + file_name, encoding='utf-8') as names_file:
         lines = names_file.readlines()
@@ -13,8 +16,21 @@ def get_names (file_name):
         #file_names.write(names)
     return names
 
+def is_cyrillic(name_item: str) -> bool:
+    """"Проверка языка"""
+    return bool(re.search('[а-яА-Я]', name_item))
+
+def get_cyr_name(names: list) -> list:
+    """Создание списка русских имен"""
+    names_cyr = []
+    for name in names:
+        if is_cyrillic(name):
+            names_cyr.append(name)
+    return names_cyr
+
+
 if __name__ == '__main__':
     cleared_names = get_names('names.txt')
-    for i in cleared_names:
-        print(i)
-    #print(cleared_names)
+    #for i in cleared_names:
+    #    print(i)
+    print(get_cyr_name(cleared_names))
