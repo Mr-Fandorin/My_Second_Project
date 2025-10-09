@@ -1,6 +1,6 @@
 import re
 
-def get_names (file_name):
+def get_names (file_name: str) -> list:
     """Очистка списка имен от лишних символов"""
     names = []
     with open('data/' + file_name, encoding='utf-8') as names_file:
