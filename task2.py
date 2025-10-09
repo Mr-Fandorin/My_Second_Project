@@ -28,9 +28,16 @@ def get_cyr_name(names: list) -> list:
             names_cyr.append(name)
     return names_cyr
 
+def save_to_file(file_name: str, data: str) -> None:
+    """Сохранение данных в файл"""
+    with open('data/' + file_name, 'w', encoding='utf-8') as names_file:
+        names_file.write(data)
+
 
 if __name__ == '__main__':
     cleared_names = get_names('names.txt')
     #for i in cleared_names:
     #    print(i)
-    print(get_cyr_name(cleared_names))
+    #print(get_cyr_name(cleared_names))
+    filtered_names = get_cyr_name(cleared_names)
+    save_to_file('cyrillic_names.txt', '\n'.join(filtered_names))
