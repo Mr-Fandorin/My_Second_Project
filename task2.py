@@ -28,6 +28,16 @@ def get_cyr_name(names: list) -> list:
             names_cyr.append(name)
     return names_cyr
 
+
+def get_eng_name(names: list) -> list:
+    """Создание списка имен на английском"""
+    names_eng = []
+    for name in names:
+        if not is_cyrillic(name):
+            names_eng.append(name)
+    return names_eng
+
+
 def save_to_file(file_name: str, data: str) -> None:
     """Сохранение данных в файл"""
     with open('data/' + file_name, 'w', encoding='utf-8') as names_file:
@@ -41,3 +51,7 @@ if __name__ == '__main__':
     #print(get_cyr_name(cleared_names))
     filtered_names = get_cyr_name(cleared_names)
     save_to_file('cyrillic_names.txt', '\n'.join(filtered_names))
+
+    filtered_names = get_eng_name(cleared_names)
+    save_to_file('english_names.txt', '\n'.join(filtered_names))
+
