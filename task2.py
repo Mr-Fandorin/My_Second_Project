@@ -14,7 +14,6 @@ def get_names(file_name: str) -> list:
                     new_line += i
             if new_line.isalpha():
                 names.append(new_line)
-        # file_names.write(names)
     return names
 
 
